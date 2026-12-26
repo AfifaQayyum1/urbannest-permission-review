@@ -41,3 +41,41 @@ Linux grep, awk, sort and uniq commands.
 The sample authentication log contains seven failed login attempts from two IP addresses. The repeated attempts from 203.0.113.45 indicate suspicious login activity that should be investigated.
 
 Note: This analysis uses a generated sample log and does not involve a real server.
+## Commands Used for Verification
+
+### 1. Count Failed Login Attempts
+
+Command:
+grep -c "Failed password" auth.log
+
+Output:
+7
+
+### 2. Identify Failed Login Entries
+
+Command:
+grep "Failed password" auth.log
+
+Purpose:
+Displays all failed SSH login attempts.
+
+### 3. Count Failed Attempts by IP Address
+
+Command:
+grep "Failed password" auth.log | awk '{print $(NF-3)}' | sort | uniq -c
+
+Output:
+5 203.0.113.45
+2 198.51.100.22
+
+### 4. Identify Successful Logins
+
+Command:
+grep "Accepted password" auth.log
+
+Output:
+2 successful login entries.
+
+## Final Observation
+
+The sample log shows repeated failed login attempts from one IP address within a short period. This is a possible brute-force pattern and should be investigated by the system administrator.
