@@ -1,0 +1,6 @@
+-rw-rw-r-- owner staff property-listings.txt
+-rw-r----- owner agents client-records.txt
+-rw-rw-rw- owner staff public-notes.txt
+drwxrwxr-x owner staff property-images/
+-rw-r----- owner finance financial-records.txt
+-rw-r--r-- owner staff office-policy.txt

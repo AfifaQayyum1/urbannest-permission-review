@@ -1,0 +1,9 @@
+Dec 26 09:10:12 server sshd[101]: Accepted password for admin from 192.168.1.10 port 5021 ssh2
+Dec 26 09:15:20 server sshd[102]: Failed password for invalid user test from 203.0.113.45 port 4101 ssh2
+Dec 26 09:15:25 server sshd[103]: Failed password for invalid user guest from 203.0.113.45 port 4102 ssh2
+Dec 26 09:15:29 server sshd[104]: Failed password for admin from 203.0.113.45 port 4103 ssh2
+Dec 26 09:15:34 server sshd[105]: Failed password for root from 203.0.113.45 port 4104 ssh2
+Dec 26 09:15:40 server sshd[106]: Failed password for admin from 203.0.113.45 port 4105 ssh2
+Dec 26 09:20:10 server sshd[107]: Accepted password for agent1 from 192.168.1.15 port 5100 ssh2
+Dec 26 09:25:11 server sshd[108]: Failed password for invalid user backup from 198.51.100.22 port 4201 ssh2
+Dec 26 09:25:16 server sshd[109]: Failed password for invalid user demo from 198.51.100.22 port 4202 ssh2

@@ -1,0 +1,23 @@
+1. property-listings.txt (-rw-rw-r--)
+Owner: Read and write. Group: Read and write. Others: Read only.
+Finding: Group members can modify property listings.
+
+2. client-records.txt (-rw-r-----)
+Owner: Read and write. Group: Read only. Others: No access.
+Finding: Access is restricted to owner and agents group.
+
+3. public-notes.txt (-rw-rw-rw-)
+Owner: Read and write. Group: Read and write. Others: Read and write.
+Finding: Weak permission. Anyone with access can modify this file.
+
+4. property-images/ (drwxrwxr-x)
+Owner: Full access. Group: Full access. Others: Read and execute.
+Finding: Group members can modify the directory contents.
+
+5. financial-records.txt (-rw-r-----)
+Owner: Read and write. Group: Read only. Others: No access.
+Finding: Financial records have restricted access.
+
+6. office-policy.txt (-rw-r--r--)
+Owner: Read and write. Group: Read only. Others: Read only.
+Finding: All users can read the office policy.
