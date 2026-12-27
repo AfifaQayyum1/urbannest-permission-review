@@ -1,81 +1,90 @@
-# Task 3: Linux Authentication Log Analysis
+# Task 3: Authentication Log Analysis
 
 ## Client
 UrbanNest Realty
 
+## Intern
+Afifa Qayyum
+
 ## Objective
-Analyze a sample authentication log to identify failed SSH login attempts and suspicious login patterns.
+To identify failed SSH login attempts, detect repeated attempts from the same IP address, and check successful login records using grep and awk.
 
-## Tool Used
-Linux grep, awk, sort and uniq commands.
+## 1. Sample Log Information
 
-## Total Failed Login Attempts
-7
+The auth.log file was generated using a Bash script.
+All usernames, IP addresses, and log entries are fictional.
 
-## IP Address Analysis
-
-| IP Address | Failed Attempts |
-|---|---:|
-| 203.0.113.45 | 5 |
-| 198.51.100.22 | 2 |
-
-## Findings
-
-1. IP address 203.0.113.45 generated five failed login attempts.
-2. IP address 198.51.100.22 generated two failed login attempts.
-3. Multiple usernames were attempted from 203.0.113.45.
-4. Repeated failed attempts indicate a possible brute-force pattern.
-5. Successful login entries were also present in the sample log.
-
-## Recommendations
-
-1. Monitor repeated failed SSH login attempts.
-2. Use SSH key-based authentication.
-3. Disable direct root SSH login.
-4. Use strong passwords and unique user accounts.
-5. Consider rate limiting or an appropriate intrusion prevention tool.
-6. Review authentication logs regularly.
-
-## Conclusion
-
-The sample authentication log contains seven failed login attempts from two IP addresses. The repeated attempts from 203.0.113.45 indicate suspicious login activity that should be investigated.
-
-Note: This analysis uses a generated sample log and does not involve a real server.
-## Commands Used for Verification
-
-### 1. Count Failed Login Attempts
+## 2. Total Failed Login Attempts
 
 Command:
+
 grep -c "Failed password" auth.log
 
-Output:
-7
+Result:
 
-### 2. Identify Failed Login Entries
+7 failed login attempts.
+
+## 3. Failed Login Evidence
 
 Command:
+
 grep "Failed password" auth.log
 
-Purpose:
-Displays all failed SSH login attempts.
+Evidence:
 
-### 3. Count Failed Attempts by IP Address
+Dec 27 09:15:20 urbannest sshd[1202]: Failed password for invalid user test from 203.0.113.45 port 51002 ssh2
+Dec 27 09:15:25 urbannest sshd[1203]: Failed password for invalid user test from 203.0.113.45 port 51003 ssh2
+Dec 27 09:15:30 urbannest sshd[1204]: Failed password for admin from 203.0.113.45 port 51004 ssh2
+Dec 27 09:15:35 urbannest sshd[1205]: Failed password for admin from 203.0.113.45 port 51005 ssh2
+Dec 27 09:15:40 urbannest sshd[1206]: Failed password for admin from 203.0.113.45 port 51006 ssh2
+Dec 27 09:20:10 urbannest sshd[1208]: Failed password for user1 from 198.51.100.22 port 51008 ssh2
+Dec 27 09:20:15 urbannest sshd[1209]: Failed password for user1 from 198.51.100.22 port 51009 ssh2
 
-Command:
-grep "Failed password" auth.log | awk '{print $(NF-3)}' | sort | uniq -c
-
-Output:
-5 203.0.113.45
-2 198.51.100.22
-
-### 4. Identify Successful Logins
+## 4. Failed Attempts Per IP Address
 
 Command:
-grep "Accepted password" auth.log
 
-Output:
-2 successful login entries.
+awk '/Failed password/ {
+for (i=1; i<=NF; i++)
+if ($i=="from") count[$(i+1)]++
+}
+END {
+for (ip in count)
+print ip, count[ip]
+}' auth.log
 
-## Final Observation
+Results:
 
-The sample log shows repeated failed login attempts from one IP address within a short period. This is a possible brute-force pattern and should be investigated by the system administrator.
+203.0.113.45 - 5 attempts
+198.51.100.22 - 2 attempts
+
+## 5. Brute-Force Pattern
+
+IP address 203.0.113.45 generated five failed login attempts within a short period.
+
+The repeated attempts against invalid user test and admin indicate a possible brute-force pattern.
+
+## 6. Successful Login Analysis
+
+Command:
+
+grep "Accepted" auth.log
+
+Evidence:
+
+Dec 27 09:10:12 urbannest sshd[1201]: Accepted password for admin from 192.0.2.10 port 51001 ssh2
+Dec 27 09:16:00 urbannest sshd[1207]: Accepted publickey for admin from 192.0.2.10 port 51007 ssh2
+
+Finding:
+
+Two successful login records were found.
+Neither successful login came from 203.0.113.45.
+
+## 7. Conclusion
+
+The analysis identified seven failed SSH login attempts from two IP addresses.
+
+The address 203.0.113.45 showed the strongest suspicious pattern, with five repeated failed attempts.
+
+All findings are based on fictional sample data created for this educational project.
+

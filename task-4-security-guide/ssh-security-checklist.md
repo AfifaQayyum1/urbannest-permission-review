@@ -34,3 +34,19 @@ Before changing SSH settings:
 - Ask an authorized administrator to approve changes.
 
 Note: These are recommendations for the sample server. No real SSH server was modified.
+## Exact SSH Configuration Recommendations
+
+The following settings should be reviewed in the SSH server configuration file:
+
+Configuration file:
+`/etc/ssh/sshd_config`
+
+Recommended settings:
+
+```text
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+PermitEmptyPasswords no
+X11Forwarding no
