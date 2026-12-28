@@ -15,7 +15,7 @@ Check the following settings in `/etc/ssh/sshd_config`:
 | MaxAuthTries | 3 | Limit login attempts |
 | PermitEmptyPasswords | no | Prevent empty-password logins |
 | X11Forwarding | no | Disable unnecessary X11 forwarding |
-| Port | 22 | Keep the standard SSH port unless a planned change is approved |
+| Port | 22 (default) | Keep port 22 to avoid unnecessary changes. If the client approves an alternative such as 2222, update firewall rules and SSH client configurations too. |
 
 ## 2. User Account Review
 

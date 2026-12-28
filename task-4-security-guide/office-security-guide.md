@@ -8,7 +8,7 @@ This guide explains simple security practices for protecting company files and L
 
 ### 1. Weak File Permissions
 
-Some sample folders, including finance and archive folders, have overly open permissions.
+The sample property-listings and public-notes folders have overly open permissions, according to the project permission review.
 
 **Risk:** Unauthorised users may access or modify confidential files.
 
