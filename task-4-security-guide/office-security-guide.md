@@ -1,43 +1,57 @@
-# UrbanNest Realty
-## Simple Linux Server Security Guide
+# UrbanNest Realty – Office Security Guide
 
-### Why Server Security Matters
-UrbanNest Realty stores property listings, client records and financial documents on its Linux file server. Protecting this information is important for the business and its clients.
+## Introduction
 
-### 1. Protect Important Files
-- Give employees access only to files they need.
-- Restrict access to client ID scans and financial records.
-- Never allow everyone to modify sensitive folders.
-- Review file permissions regularly.
+This guide explains simple security practices for protecting company files and Linux server accounts.
 
-### 2. Use Secure Employee Accounts
-- Give every employee an individual account.
-- Never share passwords.
-- Remove accounts when employees leave.
-- Use strong and unique passwords.
+## Top Three Security Risks
 
-### 3. Secure SSH Login
+### 1. Weak File Permissions
+
+Some sample folders, including finance and archive folders, have overly open permissions.
+
+**Risk:** Unauthorised users may access or modify confidential files.
+
+**Solution:**
+- Give access only to authorised employees.
+- Use appropriate file and folder permissions.
+- Review permissions regularly.
+
+### 2. SSH Login Security
+
+Unsafe SSH settings may allow unnecessary login methods or direct root access.
+
+**Risk:** Unauthorised users may attempt to access the server.
+
+**Solution:**
 - Disable direct root login.
 - Prefer SSH key authentication.
-- Disable empty passwords.
-- Limit repeated login attempts.
-- Allow SSH access only to authorized users.
+- Limit authentication attempts.
+- Keep SSH configuration secure.
 
-### 4. Monitor Login Activity
-- Check authentication logs regularly.
-- Investigate repeated failed login attempts.
-- Watch for unfamiliar login activity.
+### 3. Failed Login Attempts
+
+The sample authentication log contains repeated failed login attempts from the same IP address.
+
+**Risk:** Repeated attempts may indicate a brute-force login pattern.
+
+**Solution:**
+- Review authentication logs regularly.
+- Investigate unusual login activity.
+- Restrict access to authorised users.
 - Report suspicious activity to the IT administrator.
 
-### 5. Keep the Server Safe
-- Install security updates.
-- Maintain regular backups.
-- Restrict access to sensitive folders.
-- Review user accounts and permissions.
+## Daily Security Recommendations
 
-### Final Advice
-Good security is everyone's responsibility. Employees should protect their accounts, report suspicious activity and follow the company's IT security policies.
+1. Never share employee passwords.
+2. Use individual user accounts.
+3. Give employees access only to necessary folders.
+4. Review administrator permissions.
+5. Keep important files backed up.
+6. Report unusual login activity.
 
-Prepared by: Afifa Qayyum
-Client: UrbanNest Realty
-Project: Linux Command-Line Security Review
+## Conclusion
+
+Basic security practices can help UrbanNest Realty protect client documents, property records and office information.
+
+**Disclaimer:** This guide is based on invented sample data. No real company server was tested.
